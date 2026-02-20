@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Dua Collection</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+transition:0.3s;
+}
+header{
+background:#0a7d2c;
+color:white;
+padding:15px;
+text-align:center;
+font-size:20px;
+}
+.container{ padding:10px; }
+
+.dua{
+background:white;
+margin:10px 0;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.arabic{
+font-size:22px;
+font-weight:bold;
+margin:10px 0;
+}
+
+input, select{
+padding:8px;
+margin:5px 0;
+width:100%;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+padding:8px 12px;
+margin:5px 0;
+background:#0a7d2c;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.dark{
+background:#1e1e1e;
+color:white;
+}
+
+.dark .dua{
+background:#2e2e2e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Islamic Dua Collection 🌙<br>
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+<button onclick="installApp()">📱 Install App</button>
+</header>
+
+<div class="container">
+
+<input type="text" id="search" placeholder="Search Dua..." onkeyup="loadDuas()">
+
+<select id="category" onchange="loadDuas()">
+<option value="All">All</option>
+<option value="Morning">Morning</option>
+<option value="Evening">Evening</option>
+<option value="Daily">Daily</option>
+<option value="Travel">Travel</option>
+</select>
+
+<div id="duaList"></div>
+
+</div>
+
+<script>
+
+let duas = [
+{
+title:"Subah Ki Dua",
+category:"Morning",
+arabic:"اللّهُمَّ بِكَ أَصْبَحْنَا",
+roman:"Allahumma bika asbahna",
+urdu:"Ai Allah! Tere naam se humne subah ki."
+},
+{
+title:"Safar Ki Dua",
+category:"Travel",
+arabic:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا",
+roman:"Subhanallazi sakhkhara lana haza",
+urdu:"Paak hai woh jis ne is sawari ko hamare liye musakhar kiya."
+}
+];
+
+// Generate up to 200
+for(let i=3;i<=200;i++){
+duas.push({
+title:"Dua Number "+i,
+category:"Daily",
+arabic:"رَبِّ اغْفِرْ لِي",
+roman:"Rabbi ghfir li",
+urdu:"Ay mere Rab mujhe maaf farma."
+});
+}
+
+function loadDuas(){
+let search=document.getElementById("search").value.toLowerCase();
+let category=document.getElementById("category").value;
+let container=document.getElementById("duaList");
+container.innerHTML="";
+
+duas.forEach(d=>{
+if(
+(category==="All"||d.category===category) &&
+d.title.toLowerCase().includes(search)
+){
+container.innerHTML+=`
+<div class="dua">
+<h3>${d.title}</h3>
+<p><b>Category:</b> ${d.category}</p>
+<p class="arabic">${d.arabic}</p>
+<p>${d.roman}</p>
+<p>${d.urdu}</p>
+
+<button onclick="shareDua('${d.title}')">📤 Share</button>
+<button onclick="playAudio()">🔊 Play</button>
+
+</div>`;
+}
+});
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function shareDua(title){
+if(navigator.share){
+navigator.share({
+title:"Islamic Dua",
+text:title,
+url:window.location.href
+});
+}else{
+alert("Sharing not supported on this device");
+}
+}
+
+// Simple Audio Beep (Demo)
+function playAudio(){
+let audio=new Audio("https://www.soundjay.com/buttons/sounds/button-3.mp3");
+audio.play();
+}
+
+function installApp(){
+alert("Open browser menu and click 'Add to Home Screen' to install this app 📱");
+}
+
+loadDuas();
+
+</script>
+
+</body>
+</html>
